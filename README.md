@@ -1,32 +1,37 @@
 # Project34 · La Stella
 
-**Un invito alle recensioni che si nota.** La Stella è un supporto da banco con NFC e QR. Aiuta bar, ristoranti e altre attività con un banco o una reception a indirizzare i clienti alla propria pagina recensioni Google, dove possono scegliere se raccontare la loro esperienza.
+**Un invito alle recensioni che si nota.** Ho progettato La Stella come supporto da banco con NFC e QR per aiutare bar, ristoranti e attività con reception a invitare i clienti a raccontare la propria esperienza su Google.
 
-![Render di La Stella, un supporto giallo a forma di stella cava su fondo scuro](media/la-stella.webp)
+[Come funziona](#dal-bancone-a-google) · [Cosa ho sviluppato](#cosa-ho-sviluppato) · [Architettura](docs/ARCHITECTURE.md) · [Piano pilota](docs/PILOT.md)
+
+<img src="media/la-stella.webp" alt="Render di La Stella, un supporto giallo a forma di stella cava su fondo scuro" width="680">
 
 *Render del concept di La Stella.*
 
-## L'idea
+## Dal bancone a Google
 
-A fine visita basta avvicinare il telefono alla Stella o inquadrare il QR. Entrambi aprono un collegamento Project34 che porta alla pagina Google dell'attività. Se la destinazione cambia, il gestore può aggiornarla dal pannello e continuare a usare lo stesso supporto.
+1. A fine visita, il cliente avvicina il telefono alla Stella o inquadra il QR.
+2. Il telefono apre il collegamento Project34 e raggiunge la pagina recensioni Google del locale. Il cliente sceglie se scrivere una recensione.
+3. Dal pannello si può aggiornare la destinazione Google mantenendo valido il collegamento già scritto sul tag e stampato sul QR.
 
-La dashboard conta le **aperture del collegamento**. La pubblicazione della recensione avviene su Google e resta una scelta del cliente. Le statistiche sono aggregate e il servizio evita di conservare identificatori dei visitatori.
+La scelta tecnica centrale è **dare al supporto un collegamento stabile e rendere modificabile la destinazione**. Il locale può continuare a usare la stessa Stella quando cambia la sua pagina Google.
 
 ## Cosa ho sviluppato
 
-| Parte | Funzione | Tecnologie |
+| Componente | Risultato | Tecnologie |
 | --- | --- | --- |
-| **Sito Project34 e La Stella** | Presentazione dell'idea, pagina prodotto, spiegazione del gesto NFC/QR e domande frequenti. | React, TypeScript, Vinext |
-| **Servizio di redirect** | Collega ogni supporto a una destinazione aggiornabile e registra le aperture. | JavaScript, Node.js per lo sviluppo, Express 5, Cloudflare Workers e D1 (SQLite) |
-| **Pannello di gestione** | Configurazione dei locali, QR stampabili, cronologia, riepiloghi delle aperture ed esportazione CSV. | HTML, CSS e JavaScript con rendering lato server |
-| **Verifica** | Test automatici sul redirect, sulla gestione dei locali e sulla distinzione tra aperture reali e di prova. | Node.js `node:test`, ambienti Cloudflare separati |
+| **Sito** | Presentazione del progetto e pagina prodotto con il percorso NFC/QR, il render e le FAQ. | React, TypeScript, Vinext |
+| **Servizio di redirect** | Destinazione configurabile per locale e registrazione delle aperture prima del reindirizzamento. | JavaScript, Express 5, Cloudflare Workers, D1 (SQLite) |
+| **Pannello di gestione** | Configurazione dei locali, QR stampabili, cronologia, riepiloghi ed esportazione CSV. | HTML, CSS e JavaScript con rendering lato server |
 
-### Anteprima del sito
+La dashboard misura le **aperture del collegamento**. Le recensioni vengono pubblicate su Google e le aperture ripetute possono generare più eventi. La build 0.5 è stata collaudata in staging e ha superato **87 test automatici**, inclusi i controlli su redirect, gestione dei locali e separazione delle scansioni di prova. [Decisioni tecniche e verifiche da preservare](docs/ARCHITECTURE.md)
 
-![Homepage Project34 con il titolo «Il valore del tuo lavoro. Anche online.»](media/sito-project34.jpg)
+## Anteprima del sito
+
+![Homepage di Project34 con il titolo «Il valore del tuo lavoro. Anche online.»](media/sito-project34.jpg)
 
 ## Il prossimo obiettivo
 
-Voglio provare La Stella con un piccolo gruppo di esercenti. La prima verifica è capire se il gesto si spiega da solo e se chi gestisce il locale è interessato a una dimostrazione. Valuterò le richieste di informazioni, le demo svolte e le obiezioni ricorrenti per decidere come migliorare la proposta.
+Voglio capire se, al bancone, il gesto NFC/QR si spiega da solo e se gli esercenti vedono abbastanza valore da chiedere una demo. Il pilota parte da queste due domande e usa ciò che emerge per decidere cosa sviluppare. [Come funziona il pilota](docs/PILOT.md)
 
 *Un progetto di Alessandro · Project34.*
