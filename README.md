@@ -2,7 +2,7 @@
 
 **Un invito alle recensioni che si nota.** Ho progettato La Stella come supporto da banco con NFC e QR per aiutare bar, ristoranti e attività con reception a invitare i clienti a raccontare la propria esperienza su Google.
 
-[Come funziona](#dal-bancone-a-google) · [Cosa ho sviluppato](#cosa-ho-sviluppato) · [Architettura](docs/ARCHITECTURE.md) · [Piano pilota](docs/PILOT.md)
+**[Visita il sito di La Stella](https://la-stella-project34.imac-spa-7941.chatgpt.site/la-stella/)** · [Come funziona](#dal-bancone-a-google) · [Cosa ho sviluppato](#cosa-ho-sviluppato) · [Architettura](docs/ARCHITECTURE.md) · [Piano pilota](docs/PILOT.md)
 
 <img src="media/la-stella.webp" alt="Render di La Stella, un supporto giallo a forma di stella cava su fondo scuro" width="680">
 
@@ -28,7 +28,7 @@ La dashboard misura le **aperture del collegamento**. Le recensioni vengono pubb
 
 ## Anteprima del sito
 
-![Homepage di Project34 con il titolo «Il valore del tuo lavoro. Anche online.»](media/sito-project34.jpg)
+[![Homepage di Project34 con il titolo «Il valore del tuo lavoro. Anche online.»](media/sito-project34.jpg)](https://la-stella-project34.imac-spa-7941.chatgpt.site/)
 
 ## Il prossimo obiettivo
 
