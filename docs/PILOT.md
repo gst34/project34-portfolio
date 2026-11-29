@@ -1,21 +1,25 @@
-# Piano pilota · La Stella
+# Pilot and follow-up — La Stella
 
-Il primo pilota serve a capire se il gesto è intuitivo e se chi gestisce un locale vuole provare La Stella. Si parte con un piccolo gruppo di attività che hanno un banco o una reception.
+## What I observed
 
-## Cosa osservare
+During the on-site pilot, I observed intermittent NFC reads. I used that observation and feedback from the pilot to select a replacement tag. This was a qualitative design decision. The pilot did not produce a measured comparison of the two tags.
 
-| Passo | Segnale da raccogliere |
+## Hardware follow-up
+
+Compare the original and replacement tags on the same enclosure. Vary the phone, case, and placement. Alternate tag order within each condition and record successful reads over total attempts. Report results by condition and document the limitations of the sample.
+
+## Follow-up with local businesses
+
+Work with a small group of businesses that have a counter or reception desk.
+
+| Step | What to record |
 | --- | --- |
-| Mostrare la Stella senza anticipare il gesto | La persona riconosce cosa fare e prova NFC o QR. Annotare dove esita. |
-| Far aprire il collegamento di dimostrazione | La persona raggiunge la pagina Google prevista e capisce che può scegliere se recensire. |
-| Parlare con l'esercente dopo la prova | Registrare dove metterebbe la Stella, eventuali obiezioni e interesse concreto per una demo. |
+| Show La Stella before explaining how it works | Whether participants try NFC or QR without prompting and where they hesitate. |
+| Ask them to open the demo link | Whether they reach the expected page and understand that leaving a review is optional. |
+| Speak with the business owner after the demo | Where they would place it, what questions they have, and whether they request a demo or follow-up. |
 
-Tenere distinti **aperture durante la prova**, **richieste ricevute** e **demo svolte**. Le prime descrivono l'uso durante il test. Le altre due aiutano a capire l'interesse degli esercenti. Raccogliere le osservazioni per scenario, evitando dati personali superflui.
+Track link openings, enquiries, and completed demos separately. Summarise observations by scenario and avoid collecting unnecessary personal data.
 
-## Come decidere il prossimo intervento
+If participants repeatedly hesitate before tapping or scanning, revise the instructions on the prototype and repeat the exercise. If owners consistently ask the same questions, use those questions to revise the product page.
 
-- Se più persone esitano prima di avvicinare il telefono o inquadrare il QR, rivedere le indicazioni sul supporto e ripetere la prova.
-- Se il gesto è chiaro ma gli esercenti chiedono tutti gli stessi chiarimenti, aggiornare l'offerta e la pagina prodotto partendo da quelle domande.
-- Se arrivano richieste concrete, verificare la disponibilità del supporto e il percorso di contatto prima di estendere il pilota.
-
-[Torna alla vetrina](../README.md)
+[Back to the portfolio](../README.md)

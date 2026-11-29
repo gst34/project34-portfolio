@@ -1,37 +1,45 @@
-# Project34 · La Stella
+# Project34 / La Stella — NFC and QR Redirect Service
 
-**Un invito alle recensioni che si nota.** Ho progettato La Stella come supporto da banco con NFC e QR per aiutare bar, ristoranti e attività con reception a invitare i clienti a raccontare la propria esperienza su Google.
+La Stella is a countertop prototype that lets customers tap an NFC tag or scan a QR code to open a local business’s Google review page. Both entry points use a stable Project34 link, so an administrator can change the destination without rewriting the tag or reprinting the QR code.
 
-**[Visita il sito di La Stella](https://la-stella-project34.imac-spa-7941.chatgpt.site/la-stella/)** · [Come funziona](#dal-bancone-a-google) · [Cosa ho sviluppato](#cosa-ho-sviluppato) · [Architettura](docs/ARCHITECTURE.md) · [Piano pilota](docs/PILOT.md)
+I designed and piloted the prototype and built the redirect service, management dashboard, and product site. During the pilot, I observed intermittent NFC reads and used on-site feedback to select a replacement tag.
 
-<img src="media/la-stella.webp" alt="Render di La Stella, un supporto giallo a forma di stella cava su fondo scuro" width="680">
+**Portfolio access.** Approximately 90% of the project materials are kept private. This public portfolio presents the design, architecture, and pilot. The implementation repository requires authorised access.
 
-*Render del concept di La Stella.*
+[How it works](#how-it-works) · [What I built](#what-i-built) · [Architecture](docs/ARCHITECTURE.md) · [Pilot](docs/PILOT.md) · [Product site in Italian](https://la-stella-project34.imac-spa-7941.chatgpt.site/la-stella/)
 
-## Dal bancone a Google
+<img src="media/la-stella.webp" alt="Concept render of La Stella, a hollow yellow star-shaped countertop unit against a dark background" width="680">
 
-1. A fine visita, il cliente avvicina il telefono alla Stella o inquadra il QR.
-2. Il telefono apre il collegamento Project34 e raggiunge la pagina recensioni Google del locale. Il cliente sceglie se scrivere una recensione.
-3. Dal pannello si può aggiornare la destinazione Google mantenendo valido il collegamento già scritto sul tag e stampato sul QR.
+*La Stella concept render.*
 
-La scelta tecnica centrale è **dare al supporto un collegamento stabile e rendere modificabile la destinazione**. Il locale può continuare a usare la stessa Stella quando cambia la sua pagina Google.
+## How it works
 
-## Cosa ho sviluppato
+1. A customer taps La Stella with a phone or scans its QR code.
+2. The backend looks up the configured destination, records a link opening in D1, and returns an HTTP `302` with `Cache-Control: no-store`.
+3. The customer reaches the business’s Google review page and decides whether to leave a review.
 
-| Componente | Risultato | Tecnologie |
+Waiting for the database write ties a successful redirect to a recorded event. It also means database delays and failures affect the redirect. An administrator can replace the destination in the dashboard while the physical link stays the same.
+
+## What I built
+
+| Component | What it does | Stack |
 | --- | --- | --- |
-| **Sito** | Presentazione del progetto e pagina prodotto con il percorso NFC/QR, il render e le FAQ. | React, TypeScript, Vinext |
-| **Servizio di redirect** | Destinazione configurabile per locale e registrazione delle aperture prima del reindirizzamento. | JavaScript, Express 5, Cloudflare Workers, D1 (SQLite) |
-| **Pannello di gestione** | Configurazione dei locali, QR stampabili, cronologia, riepiloghi ed esportazione CSV. | HTML, CSS e JavaScript con rendering lato server |
+| Redirect service | Maintains stable links, resolves editable destinations, and records opening events | JavaScript, Express 5, Cloudflare Workers, D1 (SQLite) |
+| Management dashboard | Supports authenticated location management, printable QR codes, scan history, CSV export, and 7- and 30-day analytics in staging | Server-rendered HTML, CSS, and JavaScript |
+| Product site | Explains the NFC/QR flow and presents the concept and FAQs | React, TypeScript, Vinext |
 
-La dashboard misura le **aperture del collegamento**. Le recensioni vengono pubblicate su Google e le aperture ripetute possono generare più eventi. La build 0.5 è stata collaudata in staging e ha superato **87 test automatici**, inclusi i controlli su redirect, gestione dei locali e separazione delle scansioni di prova. [Decisioni tecniche e verifiche da preservare](docs/ARCHITECTURE.md)
+## Verification
 
-## Anteprima del sito
+The recorded staging verification for version `0.5` includes **87 passing automated tests**, frontend checks, and a deployed smoke test. The smoke test observed a temporary redirect with `Cache-Control: no-store` and exactly one new ordinary opening while the test-event count stayed unchanged. Production and staging use separate Workers and databases. [Design decisions and verification](docs/ARCHITECTURE.md)
 
-[![Homepage di Project34 con il titolo «Il valore del tuo lavoro. Anche online.»](media/sito-project34.jpg)](https://la-stella-project34.imac-spa-7941.chatgpt.site/)
+Dashboard counts measure link openings. Repeat requests may generate multiple events. Published reviews and unique visitors are outside this metric.
 
-## Il prossimo obiettivo
+## Pilot and next step
 
-Voglio capire se, al bancone, il gesto NFC/QR si spiega da solo e se gli esercenti vedono abbastanza valore da chiedere una demo. Il pilota parte da queste due domande e usa ciò che emerge per decidere cosa sviluppare. [Come funziona il pilota](docs/PILOT.md)
+Intermittent reads during the pilot prompted the choice of a replacement NFC tag. The observation was qualitative. A follow-up would compare the two tags on the same enclosure across phone models, cases, and placements, recording successful reads and attempts for each condition. [Pilot observation and follow-up plan](docs/PILOT.md)
 
-*Un progetto di Alessandro · Project34.*
+## Product site preview
+
+[![Italian Project34 product homepage](media/sito-project34.jpg)](https://la-stella-project34.imac-spa-7941.chatgpt.site/)
+
+*Alessandro Giostra · Project34*
