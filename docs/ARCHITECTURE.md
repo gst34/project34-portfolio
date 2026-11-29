@@ -32,4 +32,4 @@ The recorded 0.5 staging verification includes 87 passing automated tests and a 
 
 The application records the location, timestamp, broad device category, and test flag in the 0.5 schema. Scan records exclude visitor identifiers. Repeat requests can contribute multiple times to the total.
 
-[Back to the portfolio](../README.md)
+[Verification evidence](evidence/VERIFICATION.md) · [Back to the portfolio](../README.md)
